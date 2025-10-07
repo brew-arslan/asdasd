@@ -22,7 +22,7 @@ const MonthlyChart = ({ transactions, currencyRate = 83 }) => {
     });
 
     return Object.values(grouped).sort((a, b) => a.day - b.day);
-  }, [transactions]);
+  }, [transactions, currencyRate]);
 
   return (
     <Card className="border-0 shadow-lg">

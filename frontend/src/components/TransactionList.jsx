@@ -73,9 +73,15 @@ const TransactionList = ({ transactions, onEdit, onDelete }) => {
                   </div>
                   <div className="flex items-center gap-4">
                     <span className={`text-lg font-bold ${
-                      transaction.type === 'income' ? 'text-green-600' : 'text-red-600'
+                      transaction.type === 'income' 
+                        ? 'text-green-600' 
+                        : transaction.type === 'expense'
+                        ? 'text-red-600'
+                        : transaction.type === 'debt'
+                        ? 'text-orange-600'
+                        : 'text-teal-600'
                     }`}>
-                      {transaction.type === 'income' ? '+' : '-'}${transaction.amount.toFixed(2)}
+                      {transaction.type === 'income' || transaction.type === 'loan' ? '+' : '-'}${transaction.amount.toFixed(2)}
                     </span>
                     <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                       <Button

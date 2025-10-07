@@ -204,6 +204,10 @@ const Dashboard = () => {
           <CategorySummary transactions={filteredTransactions} />
         </div>
 
+        <div className="mb-8">
+          <DebtLoanSummary transactions={filteredTransactions} />
+        </div>
+
         <TransactionList
           transactions={filteredTransactions}
           onEdit={handleEditTransaction}

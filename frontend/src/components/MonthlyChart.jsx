@@ -54,7 +54,7 @@ const MonthlyChart = ({ transactions, currencyRate = 83 }) => {
                   borderRadius: '8px',
                   boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
                 }}
-                formatter={(value) => `$${value.toFixed(2)}`}
+                formatter={(value) => `₹${value.toFixed(2)}`}
               />
               <Legend 
                 wrapperStyle={{ paddingTop: '20px' }}

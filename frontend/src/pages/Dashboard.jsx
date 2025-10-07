@@ -169,7 +169,7 @@ const Dashboard = () => {
               <TrendingDown className="h-5 w-5 text-red-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-red-700">${summary.expenses.toFixed(2)}</div>
+              <div className="text-3xl font-bold text-red-700">₹{summary.expenses.toFixed(2)}</div>
             </CardContent>
           </Card>
 

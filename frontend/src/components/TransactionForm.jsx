@@ -57,12 +57,18 @@ const TransactionForm = ({ isOpen, onClose, onSubmit, transaction, categories })
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6">
           <Tabs value={formData.type} onValueChange={handleTypeChange}>
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="income" className="data-[state=active]:bg-green-100 data-[state=active]:text-green-700">
                 Income
               </TabsTrigger>
               <TabsTrigger value="expense" className="data-[state=active]:bg-red-100 data-[state=active]:text-red-700">
                 Expense
+              </TabsTrigger>
+              <TabsTrigger value="debt" className="data-[state=active]:bg-orange-100 data-[state=active]:text-orange-700">
+                Debt
+              </TabsTrigger>
+              <TabsTrigger value="loan" className="data-[state=active]:bg-teal-100 data-[state=active]:text-teal-700">
+                Loan
               </TabsTrigger>
             </TabsList>
           </Tabs>

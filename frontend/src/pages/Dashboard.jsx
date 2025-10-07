@@ -174,6 +174,30 @@ const Dashboard = () => {
           </Card>
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow bg-gradient-to-br from-orange-50 to-amber-100">
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-medium text-gray-700">Total Debts</CardTitle>
+              <CreditCard className="h-5 w-5 text-orange-600" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-orange-700">${summary.debts.toFixed(2)}</div>
+              <p className="text-xs text-gray-600 mt-1">Money you owe</p>
+            </CardContent>
+          </Card>
+
+          <Card className="border-0 shadow-lg hover:shadow-xl transition-shadow bg-gradient-to-br from-teal-50 to-cyan-100">
+            <CardHeader className="flex flex-row items-center justify-between pb-2">
+              <CardTitle className="text-sm font-medium text-gray-700">Total Loans Given</CardTitle>
+              <HandCoins className="h-5 w-5 text-teal-600" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-teal-700">${summary.loans.toFixed(2)}</div>
+              <p className="text-xs text-gray-600 mt-1">Money owed to you</p>
+            </CardContent>
+          </Card>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           <MonthlyChart transactions={filteredTransactions} />
           <CategorySummary transactions={filteredTransactions} />

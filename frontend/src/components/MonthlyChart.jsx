@@ -15,9 +15,9 @@ const MonthlyChart = ({ transactions, currencyRate = 83 }) => {
       }
       
       if (t.type === 'income') {
-        grouped[day].income += t.amount;
-      } else {
-        grouped[day].expense += t.amount;
+        grouped[day].income += t.amount * currencyRate;
+      } else if (t.type === 'expense') {
+        grouped[day].expense += t.amount * currencyRate;
       }
     });
 

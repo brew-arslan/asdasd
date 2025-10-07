@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
-const MonthlyChart = ({ transactions }) => {
+const MonthlyChart = ({ transactions, currencyRate = 83 }) => {
   const chartData = useMemo(() => {
     const grouped = {};
     

@@ -182,7 +182,7 @@ const Dashboard = () => {
               <div className={`text-3xl font-bold ${
                 summary.balance >= 0 ? 'text-blue-700' : 'text-red-700'
               }`}>
-                ${summary.balance.toFixed(2)}
+                ₹{summary.balance.toFixed(2)}
               </div>
             </CardContent>
           </Card>

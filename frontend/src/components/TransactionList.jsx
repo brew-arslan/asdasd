@@ -32,12 +32,20 @@ const TransactionList = ({ transactions, onEdit, onDelete }) => {
                     <div className={`p-2 rounded-full ${
                       transaction.type === 'income' 
                         ? 'bg-green-100 text-green-600' 
-                        : 'bg-red-100 text-red-600'
+                        : transaction.type === 'expense'
+                        ? 'bg-red-100 text-red-600'
+                        : transaction.type === 'debt'
+                        ? 'bg-orange-100 text-orange-600'
+                        : 'bg-teal-100 text-teal-600'
                     }`}>
                       {transaction.type === 'income' ? (
                         <TrendingUp className="h-4 w-4" />
-                      ) : (
+                      ) : transaction.type === 'expense' ? (
                         <TrendingDown className="h-4 w-4" />
+                      ) : transaction.type === 'debt' ? (
+                        <CreditCard className="h-4 w-4" />
+                      ) : (
+                        <HandCoins className="h-4 w-4" />
                       )}
                     </div>
                     <div className="flex-1">
@@ -47,13 +55,20 @@ const TransactionList = ({ transactions, onEdit, onDelete }) => {
                           {transaction.category}
                         </span>
                       </div>
-                      <p className="text-sm text-gray-500">
-                        {new Date(transaction.date).toLocaleDateString('en-US', {
-                          month: 'short',
-                          day: 'numeric',
-                          year: 'numeric'
-                        })}
-                      </p>
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm text-gray-500">
+                          {new Date(transaction.date).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric'
+                          })}
+                        </p>
+                        {transaction.who && (
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">
+                            {transaction.who}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">

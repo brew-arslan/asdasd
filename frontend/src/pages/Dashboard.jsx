@@ -44,18 +44,22 @@ const Dashboard = () => {
   }, [transactions, currentMonth]);
 
   const summary = useMemo(() => {
+    // Monthly income and expenses
     const income = filteredTransactions
       .filter(t => t.type === 'income')
-      .reduce((sum, t) => sum + t.amount, 0);
+      .reduce((sum, t) => sum + t.amount, 0) * USD_TO_INR;
     const expenses = filteredTransactions
       .filter(t => t.type === 'expense')
-      .reduce((sum, t) => sum + t.amount, 0);
-    const debts = filteredTransactions
+      .reduce((sum, t) => sum + t.amount, 0) * USD_TO_INR;
+    
+    // Overall debts and loans (not monthly filtered)
+    const debts = transactions
       .filter(t => t.type === 'debt')
-      .reduce((sum, t) => sum + t.amount, 0);
-    const loans = filteredTransactions
+      .reduce((sum, t) => sum + t.amount, 0) * USD_TO_INR;
+    const loans = transactions
       .filter(t => t.type === 'loan')
-      .reduce((sum, t) => sum + t.amount, 0);
+      .reduce((sum, t) => sum + t.amount, 0) * USD_TO_INR;
+    
     return {
       income,
       expenses,
@@ -64,7 +68,7 @@ const Dashboard = () => {
       loans,
       netDebtLoan: debts - loans
     };
-  }, [filteredTransactions]);
+  }, [filteredTransactions, transactions, USD_TO_INR]);
 
   const handleAddTransaction = (transaction) => {
     if (editingTransaction) {

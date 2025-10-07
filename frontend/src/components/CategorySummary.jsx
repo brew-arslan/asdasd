@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Progress } from './ui/progress';
 
-const CategorySummary = ({ transactions }) => {
+const CategorySummary = ({ transactions, currencyRate = 83 }) => {
   const categorySummary = useMemo(() => {
     const expenseTransactions = transactions.filter(t => t.type === 'expense');
     const totalExpenses = expenseTransactions.reduce((sum, t) => sum + t.amount, 0);

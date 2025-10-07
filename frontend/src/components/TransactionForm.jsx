@@ -12,6 +12,7 @@ const TransactionForm = ({ isOpen, onClose, onSubmit, transaction, categories })
     amount: '',
     category: '',
     description: '',
+    who: '',
     date: new Date().toISOString().split('T')[0]
   });
 

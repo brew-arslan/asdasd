@@ -81,7 +81,7 @@ const TransactionList = ({ transactions, onEdit, onDelete, currencyRate = 83 }) 
                         ? 'text-orange-600'
                         : 'text-teal-600'
                     }`}>
-                      {transaction.type === 'income' || transaction.type === 'loan' ? '+' : '-'}${transaction.amount.toFixed(2)}
+                      {transaction.type === 'income' || transaction.type === 'loan' ? '+' : '-'}₹{(transaction.amount * currencyRate).toFixed(2)}
                     </span>
                     <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                       <Button

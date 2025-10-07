@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 import { CreditCard, HandCoins } from 'lucide-react';
 
-const DebtLoanSummary = ({ transactions }) => {
+const DebtLoanSummary = ({ transactions, currencyRate = 83 }) => {
   const debtSummary = useMemo(() => {
     const debtTransactions = transactions.filter(t => t.type === 'debt');
     const summary = {};

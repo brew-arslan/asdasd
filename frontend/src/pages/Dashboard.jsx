@@ -6,6 +6,7 @@ import TransactionForm from '../components/TransactionForm';
 import TransactionList from '../components/TransactionList';
 import CategorySummary from '../components/CategorySummary';
 import MonthlyChart from '../components/MonthlyChart';
+import DebtLoanSummary from '../components/DebtLoanSummary';
 import { mockTransactions, mockCategories } from '../mock';
 
 const Dashboard = () => {

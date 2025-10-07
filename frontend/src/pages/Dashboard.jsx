@@ -221,10 +221,64 @@ const Dashboard = () => {
           <DebtLoanSummary transactions={filteredTransactions} />
         </div>
 
+        <div className="mb-4">
+          <Card className="border-0 shadow-lg">
+            <CardContent className="pt-6">
+              <div className="flex items-center gap-4">
+                <Filter className="h-5 w-5 text-gray-600" />
+                <span className="font-medium text-gray-700">Filter by:</span>
+                <div className="flex gap-2 flex-wrap">
+                  <Button
+                    variant={filterType === 'all' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setFilterType('all')}
+                    className={filterType === 'all' ? 'bg-gray-800' : ''}
+                  >
+                    All
+                  </Button>
+                  <Button
+                    variant={filterType === 'income' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setFilterType('income')}
+                    className={filterType === 'income' ? 'bg-green-600 hover:bg-green-700' : 'border-green-600 text-green-600'}
+                  >
+                    Income
+                  </Button>
+                  <Button
+                    variant={filterType === 'expense' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setFilterType('expense')}
+                    className={filterType === 'expense' ? 'bg-red-600 hover:bg-red-700' : 'border-red-600 text-red-600'}
+                  >
+                    Expenses
+                  </Button>
+                  <Button
+                    variant={filterType === 'debt' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setFilterType('debt')}
+                    className={filterType === 'debt' ? 'bg-orange-600 hover:bg-orange-700' : 'border-orange-600 text-orange-600'}
+                  >
+                    Debts
+                  </Button>
+                  <Button
+                    variant={filterType === 'loan' ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setFilterType('loan')}
+                    className={filterType === 'loan' ? 'bg-teal-600 hover:bg-teal-700' : 'border-teal-600 text-teal-600'}
+                  >
+                    Loans
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
         <TransactionList
           transactions={filteredTransactions}
           onEdit={handleEditTransaction}
           onDelete={handleDeleteTransaction}
+          currencyRate={USD_TO_INR}
         />
 
         <TransactionForm

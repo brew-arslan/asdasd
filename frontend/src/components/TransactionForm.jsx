@@ -103,6 +103,22 @@ const TransactionForm = ({ isOpen, onClose, onSubmit, transaction, categories })
             </Select>
           </div>
 
+          {(formData.type === 'debt' || formData.type === 'loan') && (
+            <div className="space-y-2">
+              <Label htmlFor="who">
+                {formData.type === 'debt' ? 'Lender / Bank *' : 'Borrower *'}
+              </Label>
+              <Input
+                id="who"
+                type="text"
+                placeholder={formData.type === 'debt' ? 'Who do you owe?' : 'Who owes you?'}
+                value={formData.who}
+                onChange={(e) => setFormData({ ...formData, who: e.target.value })}
+                required
+              />
+            </div>
+          )}
+
           <div className="space-y-2">
             <Label htmlFor="description">Description</Label>
             <Input

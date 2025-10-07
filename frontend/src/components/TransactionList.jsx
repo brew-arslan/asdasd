@@ -4,7 +4,7 @@ import { Button } from './ui/button';
 import { Edit2, Trash2, TrendingUp, TrendingDown, CreditCard, HandCoins } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
 
-const TransactionList = ({ transactions, onEdit, onDelete }) => {
+const TransactionList = ({ transactions, onEdit, onDelete, currencyRate = 83 }) => {
   const sortedTransactions = [...transactions].sort((a, b) => 
     new Date(b.date) - new Date(a.date)
   );

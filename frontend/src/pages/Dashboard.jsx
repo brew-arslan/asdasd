@@ -36,12 +36,19 @@ const Dashboard = () => {
   }, [transactions]);
 
   const filteredTransactions = useMemo(() => {
-    return transactions.filter(t => {
+    let filtered = transactions.filter(t => {
       const tDate = new Date(t.date);
       return tDate.getMonth() === currentMonth.getMonth() && 
              tDate.getFullYear() === currentMonth.getFullYear();
     });
-  }, [transactions, currentMonth]);
+    
+    // Apply type filter
+    if (filterType !== 'all') {
+      filtered = filtered.filter(t => t.type === filterType);
+    }
+    
+    return filtered;
+  }, [transactions, currentMonth, filterType]);
 
   const summary = useMemo(() => {
     // Monthly income and expenses

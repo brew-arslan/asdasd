@@ -14,6 +14,8 @@ const Dashboard = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [currentMonth, setCurrentMonth] = useState(new Date());
+  const [filterType, setFilterType] = useState('all');
+  const USD_TO_INR = 83; // Exchange rate stored locally
 
   useEffect(() => {
     // Load from localStorage or use mock data

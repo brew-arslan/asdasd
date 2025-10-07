@@ -1,7 +1,9 @@
 // Mock data for budget planner
 export const mockCategories = {
   income: ['Salary', 'Freelance', 'Investment', 'Other Income'],
-  expense: ['Food', 'Transport', 'Shopping', 'Entertainment', 'Bills', 'Healthcare', 'Education', 'Other Expense']
+  expense: ['Food', 'Transport', 'Shopping', 'Entertainment', 'Bills', 'Healthcare', 'Education', 'Other Expense'],
+  debt: ['Personal Loan', 'Credit Card', 'Mortgage', 'Student Loan', 'Other Debt'],
+  loan: ['Personal Loan Given', 'Business Loan Given', 'Family Loan Given', 'Other Loan Given']
 };
 
 export const mockTransactions = [
@@ -84,5 +86,32 @@ export const mockTransactions = [
     category: 'Food',
     description: 'Restaurant',
     date: '2025-07-22'
+  },
+  {
+    id: '11',
+    type: 'debt',
+    amount: 5000,
+    category: 'Personal Loan',
+    description: 'Home renovation',
+    who: 'ABC Bank',
+    date: '2025-07-03'
+  },
+  {
+    id: '12',
+    type: 'debt',
+    amount: 1500,
+    category: 'Credit Card',
+    description: 'Shopping expenses',
+    who: 'XYZ Credit Card',
+    date: '2025-07-10'
+  },
+  {
+    id: '13',
+    type: 'loan',
+    amount: 2000,
+    category: 'Personal Loan Given',
+    description: 'Emergency help',
+    who: 'John Smith',
+    date: '2025-07-15'
   }
 ];

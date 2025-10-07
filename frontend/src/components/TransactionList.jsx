@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
-import { Edit2, Trash2, TrendingUp, TrendingDown } from 'lucide-react';
+import { Edit2, Trash2, TrendingUp, TrendingDown, CreditCard, HandCoins } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
 
 const TransactionList = ({ transactions, onEdit, onDelete }) => {

@@ -213,12 +213,12 @@ const Dashboard = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <MonthlyChart transactions={filteredTransactions} />
-          <CategorySummary transactions={filteredTransactions} />
+          <MonthlyChart transactions={filteredTransactions} currencyRate={USD_TO_INR} />
+          <CategorySummary transactions={filteredTransactions} currencyRate={USD_TO_INR} />
         </div>
 
         <div className="mb-8">
-          <DebtLoanSummary transactions={filteredTransactions} />
+          <DebtLoanSummary transactions={transactions} currencyRate={USD_TO_INR} />
         </div>
 
         <div className="mb-4">

@@ -195,8 +195,8 @@ const Dashboard = () => {
               <CreditCard className="h-5 w-5 text-orange-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-orange-700">${summary.debts.toFixed(2)}</div>
-              <p className="text-xs text-gray-600 mt-1">Money you owe</p>
+              <div className="text-3xl font-bold text-orange-700">₹{summary.debts.toFixed(2)}</div>
+              <p className="text-xs text-gray-600 mt-1">Overall total (not monthly)</p>
             </CardContent>
           </Card>
 

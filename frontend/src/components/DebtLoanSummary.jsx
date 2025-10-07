@@ -78,7 +78,7 @@ const DebtLoanSummary = ({ transactions, currencyRate = 83 }) => {
                         <span className="font-semibold text-gray-900">{item.who}</span>
                       </div>
                       <span className="text-xl font-bold text-orange-700">
-                        ${item.total.toFixed(2)}
+                        ₹{(item.total * currencyRate).toFixed(2)}
                       </span>
                     </div>
                     <div className="ml-10 space-y-1">

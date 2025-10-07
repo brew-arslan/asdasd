@@ -37,6 +37,10 @@ const TransactionForm = ({ isOpen, onClose, onSubmit, transaction, categories })
       alert('Please fill in all required fields');
       return;
     }
+    if ((formData.type === 'debt' || formData.type === 'loan') && !formData.who) {
+      alert('Please specify who the debt/loan is with');
+      return;
+    }
     onSubmit({
       ...formData,
       amount: parseFloat(formData.amount)

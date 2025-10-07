@@ -85,7 +85,7 @@ const DebtLoanSummary = ({ transactions, currencyRate = 83 }) => {
                       {item.transactions.map((t) => (
                         <div key={t.id} className="flex justify-between text-sm text-gray-600">
                           <span>{t.description || t.category}</span>
-                          <span>${t.amount.toFixed(2)}</span>
+                          <span>₹{(t.amount * currencyRate).toFixed(2)}</span>
                         </div>
                       ))}
                     </div>
@@ -122,7 +122,7 @@ const DebtLoanSummary = ({ transactions, currencyRate = 83 }) => {
                       {item.transactions.map((t) => (
                         <div key={t.id} className="flex justify-between text-sm text-gray-600">
                           <span>{t.description || t.category}</span>
-                          <span>${t.amount.toFixed(2)}</span>
+                          <span>₹{(t.amount * currencyRate).toFixed(2)}</span>
                         </div>
                       ))}
                     </div>

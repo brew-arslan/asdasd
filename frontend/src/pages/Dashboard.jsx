@@ -206,8 +206,8 @@ const Dashboard = () => {
               <HandCoins className="h-5 w-5 text-teal-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-teal-700">${summary.loans.toFixed(2)}</div>
-              <p className="text-xs text-gray-600 mt-1">Money owed to you</p>
+              <div className="text-3xl font-bold text-teal-700">₹{summary.loans.toFixed(2)}</div>
+              <p className="text-xs text-gray-600 mt-1">Overall total (not monthly)</p>
             </CardContent>
           </Card>
         </div>

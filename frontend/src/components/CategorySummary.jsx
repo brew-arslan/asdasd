@@ -55,7 +55,7 @@ const CategorySummary = ({ transactions, currencyRate = 83 }) => {
                     <span className="font-medium text-gray-700">{item.category}</span>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-gray-900">${item.amount.toFixed(2)}</p>
+                    <p className="font-bold text-gray-900">₹{(item.amount * currencyRate).toFixed(2)}</p>
                     <p className="text-xs text-gray-500">{item.percentage.toFixed(1)}%</p>
                   </div>
                 </div>
